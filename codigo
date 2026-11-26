@@ -3,32 +3,28 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Un diciembre para Andrea ❤️</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Diciembre contigo ❤️</title>
 <style>
 :root{
-  --bg:#180c12;
-  --bg2:#351421;
-  --wine:#67273c;
-  --gold:#e5c38b;
-  --cream:#fff7ec;
-  --pink:#f5bacb;
+  --fondo:#1b0b13;
+  --vino:#551d32;
+  --oro:#e5c38b;
+  --crema:#fff7ed;
 }
 *{box-sizing:border-box}
 body{
   margin:0;
   min-height:100vh;
-  color:var(--cream);
   font-family:Georgia,"Times New Roman",serif;
-  background:
-    radial-gradient(ellipse at 50% 0%,#693046 0%,transparent 55%),
-    linear-gradient(145deg,#160a10,#361522,#170b11);
+  color:var(--crema);
+  background:radial-gradient(ellipse at top,#6c3049,transparent 55%),
+             linear-gradient(145deg,#160910,#381525,#160910);
 }
 button,input{font:inherit}
 button{cursor:pointer}
 .hidden{display:none!important}
 
-/* Login */
 #login-screen{
   min-height:100vh;
   display:flex;
@@ -38,78 +34,65 @@ button{cursor:pointer}
 }
 .login-card{
   width:min(440px,100%);
-  padding:35px 25px;
-  border:1px solid #c39b68;
+  padding:32px 24px;
+  border:1px solid var(--oro);
   border-radius:24px;
   text-align:center;
-  background:rgba(35,12,22,.92);
+  background:#28121c;
   box-shadow:0 20px 70px #0007;
 }
 .heart{
   font-size:42px;
-  display:inline-block;
   cursor:pointer;
   user-select:none;
-  transition:transform .2s;
 }
-.heart:active{transform:scale(1.3)}
 .login-card h1{
-  color:var(--gold);
+  color:var(--oro);
   font-weight:normal;
-  font-size:38px;
-  margin:10px 0;
+  font-size:clamp(30px,7vw,42px);
 }
-.login-card p{line-height:1.8;color:#f1dce3}
+.login-card p{line-height:1.8}
 .login-card input{
   width:100%;
   margin:15px 0;
   padding:14px;
-  border:1px solid #8e5366;
+  border:1px solid #92576c;
   border-radius:12px;
-  background:#24121b;
+  background:#1b0d14;
   color:white;
   text-align:center;
   letter-spacing:2px;
-  outline:none;
 }
-.login-card input:focus{border-color:var(--gold)}
 .main-button{
   width:100%;
+  padding:14px;
   border:0;
   border-radius:12px;
-  padding:13px;
   background:linear-gradient(135deg,#d9b675,#f1d8a5);
   color:#381624;
   font-weight:bold;
 }
-.error{
-  min-height:22px;
-  margin-top:10px;
-  color:#ffb6c4;
-  font-size:14px;
-}
+.error{min-height:24px;color:#ffb6c4;margin-top:10px}
 .small-note{font-size:12px;color:#c8a9b5;margin-top:20px}
 
-/* Main calendar */
-#calendar-screen{padding:24px 15px 45px}
+#calendar-screen{padding:22px 14px 40px}
 .container{max-width:980px;margin:auto}
 .header{text-align:center;padding:15px 0 25px}
-.decor{font-size:24px;letter-spacing:10px;color:var(--gold)}
+.decor{font-size:24px;letter-spacing:10px;color:var(--oro)}
 .header h1{
-  color:var(--gold);
+  color:var(--oro);
   font-weight:normal;
   font-size:clamp(34px,7vw,58px);
   margin:12px 0;
 }
-.header p{line-height:1.8;color:#f1dce3}
+.header p{line-height:1.8}
 .counter{
   display:inline-block;
   border:1px solid #a87b68;
   border-radius:50px;
   padding:9px 18px;
-  color:var(--gold);
+  color:var(--oro);
   margin-top:10px;
-  font-size:14px;
 }
 .admin-note{
   margin:12px auto;
@@ -118,49 +101,47 @@ button{cursor:pointer}
   border-radius:10px;
   color:#f5d898;
   text-align:center;
-  max-width:500px;
 }
 .calendar{
   display:grid;
   grid-template-columns:repeat(4,minmax(0,1fr));
-  gap:13px;
+  gap:12px;
   margin-top:25px;
 }
 .door{
-  min-height:145px;
-  padding:15px 8px;
-  border:1px solid rgba(230,197,139,.7);
+  min-height:135px;
+  padding:14px 6px;
+  border:1px solid #dfbf87;
   border-radius:16px;
-  background:linear-gradient(145deg,rgba(132,52,75,.7),rgba(47,17,29,.95));
-  color:var(--cream);
-  transition:transform .2s,box-shadow .2s;
+  background:linear-gradient(145deg,#853951,#301522);
+  color:var(--crema);
+  transition:.2s;
 }
 .door:not(:disabled):hover{
-  transform:translateY(-4px);
+  transform:translateY(-3px);
   box-shadow:0 8px 25px #0005;
 }
-.door:disabled{opacity:.5;cursor:not-allowed}
+.door:disabled{opacity:.45;cursor:not-allowed}
 .door .number{
-  font-size:35px;
   display:block;
-  color:var(--gold);
+  font-size:34px;
+  color:var(--oro);
   margin-bottom:7px;
 }
-.door .door-title{font-size:13px;line-height:1.4}
+.door .door-title{font-size:12px;line-height:1.4}
 .door .door-icon{display:block;font-size:19px;margin-top:8px}
-.door.opened{background:linear-gradient(145deg,#8a3d55,#512237);opacity:1}
-.footer{text-align:center;margin:35px auto 10px;color:#c9aeb9;font-size:13px;line-height:2}
+.door.opened{background:linear-gradient(145deg,#a34a67,#54253b)}
+.footer{text-align:center;margin:35px auto;color:#c9aeb9;line-height:2}
 .footer-heart{color:#ff9db7;font-size:27px;cursor:pointer;user-select:none}
 
-/* Modal */
 #modal{
   position:fixed;
   inset:0;
   display:none;
   z-index:100;
-  background:rgba(10,4,8,.85);
+  background:#0a0408dd;
   overflow:auto;
-  padding:20px;
+  padding:18px;
 }
 #modal.visible{display:flex;align-items:center;justify-content:center}
 .modal-card{
@@ -168,36 +149,29 @@ button{cursor:pointer}
   max-height:90vh;
   overflow:auto;
   position:relative;
-  padding:28px 23px;
-  border:1px solid var(--gold);
+  padding:28px 22px;
+  border:1px solid var(--oro);
   border-radius:22px;
   background:linear-gradient(155deg,#4c1d30,#24101b);
   text-align:center;
-  box-shadow:0 25px 80px #0008;
 }
 .modal-close{
   position:absolute;
-  right:13px;
+  right:12px;
   top:12px;
-  border:1px solid #9b6b7b;
-  border-radius:50%;
   width:36px;
   height:36px;
-  color:var(--cream);
+  border:1px solid #9b6b7b;
+  border-radius:50%;
+  color:var(--crema);
   background:#35131f;
 }
-.modal-day{color:var(--gold);letter-spacing:3px;font-size:12px}
-.modal-card h2{
-  color:var(--gold);
-  font-weight:normal;
-  font-size:30px;
-  margin:12px 0 20px;
-}
+.modal-day{color:var(--oro);letter-spacing:3px;font-size:12px}
+.modal-card h2{color:var(--oro);font-weight:normal;font-size:29px}
 .modal-message{
   white-space:pre-line;
   text-align:left;
   line-height:1.9;
-  color:#fff1e9;
   font-size:17px;
 }
 .modal-image{
@@ -210,16 +184,13 @@ button{cursor:pointer}
   border:1px solid #b68b73;
   background:#1b0d14;
 }
-.modal-bottom{margin-top:22px;color:var(--pink);font-size:20px}
-
+.modal-bottom{margin-top:22px;color:#f5bacb;font-size:20px}
 @media(max-width:600px){
-  #calendar-screen{padding:16px 11px 35px}
-  .calendar{grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
-  .door{min-height:120px;padding:12px 5px}
-  .door .number{font-size:29px}
-  .door .door-title{font-size:12px}
-  .login-card{padding:28px 20px}
-  .modal-card{padding:25px 17px}
+  .calendar{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+  .door{min-height:115px;padding:10px 4px}
+  .door .number{font-size:28px}
+  .door .door-title{font-size:11px}
+  .modal-card{padding:25px 16px}
   .modal-message{font-size:16px}
 }
 @media(min-width:850px){
@@ -229,10 +200,10 @@ button{cursor:pointer}
 </head>
 <body>
 
-<!-- PANTALLA DE CONTRASEÑA -->
+<!-- ACCESO -->
 <section id="login-screen">
   <div class="login-card">
-    <div class="heart" id="secret-heart" title="❤️">❤️</div>
+    <div class="heart" id="secret-heart">❤️</div>
     <h1>Diciembre contigo</h1>
     <p>
       He preparado algo para ti.<br>
@@ -272,7 +243,7 @@ button{cursor:pointer}
   </div>
 </section>
 
-<!-- VENTANA DEL RECUERDO -->
+<!-- VENTANA DEL REGALO -->
 <div id="modal">
   <div class="modal-card">
     <button class="modal-close" id="modal-close" aria-label="Cerrar">×</button>
@@ -289,8 +260,7 @@ button{cursor:pointer}
 const ANDREA_PASSWORD = "270826";
 const OWNER_PASSWORD = "230324";
 
-/* CONTENIDO DEL CALENDARIO
-   Las fotos usan los nombres reales de los archivos subidos. */
+/* CONTENIDO DE LOS 31 DÍAS */
 const days = [
 {
  title:"Un comienzo",
@@ -304,7 +274,7 @@ Te quiero ❤️`
 },
 {
  title:"Un recuerdo nuestro",
- image:"dia-2.jpg.jpeg",
+ image:"dia-2.jpg",
  message:`Hay recuerdos que, aunque parezcan pequeños, se quedan guardados de una manera enorme.
 
 Me encanta poder mirar una foto nuestra y volver por un momento a ese instante, recordar cómo estábamos y lo bien que me sentía contigo.
@@ -313,7 +283,7 @@ Quiero seguir coleccionando momentos así a tu lado.`
 },
 {
  title:"Tu sonrisa",
- image:"dia-3.jpg.jpeg",
+ image:"dia-3.jpg",
  message:`Una de las cosas que más me gusta es verte sonreír.
 
 Me encanta cuando estás feliz, cuando te ríes por cualquier tontería y cuando, sin darte cuenta, haces que un día normal se convierta en uno bonito.
@@ -322,7 +292,7 @@ Ojalá nunca te falten motivos para sonreír.`
 },
 {
  title:"Qué bonito coincidir",
- image:"dia-4.jpg.jpeg",
+ image:"dia-4.jpg",
  message:`De todas las personas que podríamos habernos encontrado, qué bonito que nos encontrásemos nosotros.
 
 Me gusta pensar en todas las cosas que todavía no hemos vivido, todos los lugares que nos quedan por conocer y todos los recuerdos que todavía no existen.
@@ -331,7 +301,7 @@ Qué suerte poder vivirlos contigo.`
 },
 {
  title:"Mi lugar favorito",
- image:"dia-5.jpg.jpeg",
+ image:"dia-5.jpg",
  message:`No hace falta que hagamos nada extraordinario para que un momento contigo sea especial.
 
 A veces basta con estar juntos, hablar de cualquier cosa, compartir un rato o simplemente disfrutar de tenernos cerca.
@@ -340,7 +310,7 @@ Esos momentos también son los que quiero guardar.`
 },
 {
  title:"Un poquito de felicidad",
- image:"dia-6.jpg.jpeg",
+ image:"dia-6.jpg",
  message:`Gracias por todos esos ratitos que me hacen feliz sin que probablemente te des cuenta.
 
 Por tus palabras, tus ocurrencias, tus detalles y por esa manera que tienes de hacer que estar contigo sea algo que disfruto tanto.
@@ -349,7 +319,7 @@ Me encanta compartir tiempo contigo.`
 },
 {
  title:"Nosotros",
- image:"dia-7.jpg.jpeg",
+ image:"dia-7.jpg",
  message:`Esta foto es otro pedacito de nosotros.
 
 Me gusta tener recuerdos de lo que vivimos porque algún día podremos mirar atrás y ver todo lo que hemos ido construyendo poquito a poquito.
@@ -420,7 +390,7 @@ Hoy quiero recordarte que me gusta tenerte, hablar contigo, saber de tu día y c
 },
 {
  title:"Un regalo para ti",
- image:"regalo-16.jpg.jpg",
+ image:"regalo-16.jpg",
  message:`Hoy toca un pequeño regalo.
 
 Quería que tuvieses algo más que palabras, algo que te recordase a este calendario y a todo el cariño con el que lo he preparado.
@@ -519,7 +489,7 @@ Quiero que tengamos muchos más. ❤️`
 },
 {
  title:"Cuatro meses ❤️",
- image:"regalo-27.jpg.png",
+ image:"regalo-27.jpg",
  message:`Andrea, hoy cumplimos cuatro meses, y quería aprovechar este día para recordarte lo feliz que me hace estar contigo.
 
 Me encanta pasar tiempo a tu lado, hacer planes, hablar contigo, reírnos, compartir días normales y también esos momentos que se quedan guardados para siempre.
@@ -532,7 +502,7 @@ Te quiero muchísimo y me encanta estar contigo. Feliz 4 meses. ❤️`
 },
 {
  title:"Nuestro primer beso",
- image:"primer-beso.jpg.jpeg",
+ image:"primer-beso.jpg",
  message:`Hoy toca uno de esos recuerdos que siempre quiero guardar: nuestro primer beso.
 
 Hay momentos que se quedan grabados de una manera especial, y este es uno de ellos para mí.
@@ -543,7 +513,7 @@ Y si este fue el primero, ojalá nos queden muchísimos más recuerdos así. ❤
 },
 {
  title:"Un detallito",
- image:"regalo-29.jpg.jpeg",
+ image:"regalo-29.jpg",
  message:`Hoy tienes otro pequeño regalo.
 
 No quería dejar pasar este día sin prepararte algo, porque me hace ilusión que este calendario tenga sorpresas y detalles que puedas guardar.
@@ -584,7 +554,7 @@ Te quiero muchísimo. ❤️`
 }
 ];
 
-/* ELEMENTOS DE LA WEB */
+/* ELEMENTOS */
 const loginScreen=document.getElementById("login-screen");
 const calendarScreen=document.getElementById("calendar-screen");
 const loginPassword=document.getElementById("login-password");
@@ -602,7 +572,7 @@ let adminUnlocked=false;
 let openedDays=new Set();
 let secretHeartClicks=0;
 
-/* ENTRAR CON CONTRASEÑA DE ANDREA */
+/* ENTRADA DE ANDREA */
 document.getElementById("login-button").addEventListener("click",login);
 loginPassword.addEventListener("keydown",e=>{
   if(e.key==="Enter") login();
@@ -627,7 +597,7 @@ function showCalendar(){
   updateCounter();
 }
 
-/* MODO PROPIETARIO: 5 PULSACIONES AL CORAZÓN */
+/* MODO PROPIETARIO: 5 CLICS */
 function secretClick(){
   secretHeartClicks++;
   if(secretHeartClicks>=5){
@@ -646,7 +616,7 @@ function secretClick(){
 document.getElementById("secret-heart").addEventListener("click",secretClick);
 document.getElementById("footer-heart").addEventListener("click",secretClick);
 
-/* QUÉ DÍA ESTÁ DISPONIBLE */
+/* DESBLOQUEO POR FECHA */
 function unlockedDay(){
   if(adminUnlocked) return 31;
   const now=new Date();
@@ -654,7 +624,7 @@ function unlockedDay(){
   return 0;
 }
 
-/* DIBUJAR PUERTAS */
+/* GENERAR PUERTAS */
 function createCalendar(){
   calendar.innerHTML="";
   const limit=unlockedDay();
@@ -701,7 +671,7 @@ function openGift(number){
   createCalendar();
 }
 
-/* CERRAR */
+/* CERRAR VENTANA */
 function closeGift(){modal.classList.remove("visible")}
 document.getElementById("modal-close").addEventListener("click",closeGift);
 modal.addEventListener("click",e=>{if(e.target===modal) closeGift()});
