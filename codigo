@@ -1,0 +1,716 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Un diciembre para Andrea ❤️</title>
+<style>
+:root{
+  --bg:#180c12;
+  --bg2:#351421;
+  --wine:#67273c;
+  --gold:#e5c38b;
+  --cream:#fff7ec;
+  --pink:#f5bacb;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  min-height:100vh;
+  color:var(--cream);
+  font-family:Georgia,"Times New Roman",serif;
+  background:
+    radial-gradient(ellipse at 50% 0%,#693046 0%,transparent 55%),
+    linear-gradient(145deg,#160a10,#361522,#170b11);
+}
+button,input{font:inherit}
+button{cursor:pointer}
+.hidden{display:none!important}
+
+/* Login */
+#login-screen{
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:20px;
+}
+.login-card{
+  width:min(440px,100%);
+  padding:35px 25px;
+  border:1px solid #c39b68;
+  border-radius:24px;
+  text-align:center;
+  background:rgba(35,12,22,.92);
+  box-shadow:0 20px 70px #0007;
+}
+.heart{
+  font-size:42px;
+  display:inline-block;
+  cursor:pointer;
+  user-select:none;
+  transition:transform .2s;
+}
+.heart:active{transform:scale(1.3)}
+.login-card h1{
+  color:var(--gold);
+  font-weight:normal;
+  font-size:38px;
+  margin:10px 0;
+}
+.login-card p{line-height:1.8;color:#f1dce3}
+.login-card input{
+  width:100%;
+  margin:15px 0;
+  padding:14px;
+  border:1px solid #8e5366;
+  border-radius:12px;
+  background:#24121b;
+  color:white;
+  text-align:center;
+  letter-spacing:2px;
+  outline:none;
+}
+.login-card input:focus{border-color:var(--gold)}
+.main-button{
+  width:100%;
+  border:0;
+  border-radius:12px;
+  padding:13px;
+  background:linear-gradient(135deg,#d9b675,#f1d8a5);
+  color:#381624;
+  font-weight:bold;
+}
+.error{
+  min-height:22px;
+  margin-top:10px;
+  color:#ffb6c4;
+  font-size:14px;
+}
+.small-note{font-size:12px;color:#c8a9b5;margin-top:20px}
+
+/* Main calendar */
+#calendar-screen{padding:24px 15px 45px}
+.container{max-width:980px;margin:auto}
+.header{text-align:center;padding:15px 0 25px}
+.decor{font-size:24px;letter-spacing:10px;color:var(--gold)}
+.header h1{
+  color:var(--gold);
+  font-weight:normal;
+  font-size:clamp(34px,7vw,58px);
+  margin:12px 0;
+}
+.header p{line-height:1.8;color:#f1dce3}
+.counter{
+  display:inline-block;
+  border:1px solid #a87b68;
+  border-radius:50px;
+  padding:9px 18px;
+  color:var(--gold);
+  margin-top:10px;
+  font-size:14px;
+}
+.admin-note{
+  margin:12px auto;
+  padding:10px;
+  border:1px solid #d5ae6a;
+  border-radius:10px;
+  color:#f5d898;
+  text-align:center;
+  max-width:500px;
+}
+.calendar{
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:13px;
+  margin-top:25px;
+}
+.door{
+  min-height:145px;
+  padding:15px 8px;
+  border:1px solid rgba(230,197,139,.7);
+  border-radius:16px;
+  background:linear-gradient(145deg,rgba(132,52,75,.7),rgba(47,17,29,.95));
+  color:var(--cream);
+  transition:transform .2s,box-shadow .2s;
+}
+.door:not(:disabled):hover{
+  transform:translateY(-4px);
+  box-shadow:0 8px 25px #0005;
+}
+.door:disabled{opacity:.5;cursor:not-allowed}
+.door .number{
+  font-size:35px;
+  display:block;
+  color:var(--gold);
+  margin-bottom:7px;
+}
+.door .door-title{font-size:13px;line-height:1.4}
+.door .door-icon{display:block;font-size:19px;margin-top:8px}
+.door.opened{background:linear-gradient(145deg,#8a3d55,#512237);opacity:1}
+.footer{text-align:center;margin:35px auto 10px;color:#c9aeb9;font-size:13px;line-height:2}
+.footer-heart{color:#ff9db7;font-size:27px;cursor:pointer;user-select:none}
+
+/* Modal */
+#modal{
+  position:fixed;
+  inset:0;
+  display:none;
+  z-index:100;
+  background:rgba(10,4,8,.85);
+  overflow:auto;
+  padding:20px;
+}
+#modal.visible{display:flex;align-items:center;justify-content:center}
+.modal-card{
+  width:min(650px,100%);
+  max-height:90vh;
+  overflow:auto;
+  position:relative;
+  padding:28px 23px;
+  border:1px solid var(--gold);
+  border-radius:22px;
+  background:linear-gradient(155deg,#4c1d30,#24101b);
+  text-align:center;
+  box-shadow:0 25px 80px #0008;
+}
+.modal-close{
+  position:absolute;
+  right:13px;
+  top:12px;
+  border:1px solid #9b6b7b;
+  border-radius:50%;
+  width:36px;
+  height:36px;
+  color:var(--cream);
+  background:#35131f;
+}
+.modal-day{color:var(--gold);letter-spacing:3px;font-size:12px}
+.modal-card h2{
+  color:var(--gold);
+  font-weight:normal;
+  font-size:30px;
+  margin:12px 0 20px;
+}
+.modal-message{
+  white-space:pre-line;
+  text-align:left;
+  line-height:1.9;
+  color:#fff1e9;
+  font-size:17px;
+}
+.modal-image{
+  display:block;
+  width:100%;
+  max-height:420px;
+  object-fit:contain;
+  margin:20px auto;
+  border-radius:14px;
+  border:1px solid #b68b73;
+  background:#1b0d14;
+}
+.modal-bottom{margin-top:22px;color:var(--pink);font-size:20px}
+
+@media(max-width:600px){
+  #calendar-screen{padding:16px 11px 35px}
+  .calendar{grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+  .door{min-height:120px;padding:12px 5px}
+  .door .number{font-size:29px}
+  .door .door-title{font-size:12px}
+  .login-card{padding:28px 20px}
+  .modal-card{padding:25px 17px}
+  .modal-message{font-size:16px}
+}
+@media(min-width:850px){
+  .calendar{grid-template-columns:repeat(5,minmax(0,1fr))}
+}
+</style>
+</head>
+<body>
+
+<!-- PANTALLA DE CONTRASEÑA -->
+<section id="login-screen">
+  <div class="login-card">
+    <div class="heart" id="secret-heart" title="❤️">❤️</div>
+    <h1>Diciembre contigo</h1>
+    <p>
+      He preparado algo para ti.<br>
+      31 días, 31 pequeños detalles,<br>
+      y muchas cosas que quiero recordarte.
+    </p>
+    <p>Introduce tu contraseña para entrar.</p>
+    <input id="login-password" type="password" placeholder="Tu contraseña" autocomplete="off">
+    <button class="main-button" id="login-button">Abrir nuestro diciembre ❤️</button>
+    <div class="error" id="login-error"></div>
+    <div class="small-note">Un pequeño regalo para alguien muy especial.</div>
+  </div>
+</section>
+
+<!-- CALENDARIO -->
+<section id="calendar-screen" class="hidden">
+  <div class="container">
+    <header class="header">
+      <div class="decor">✦ ❄ ✦</div>
+      <h1>Nuestro diciembre</h1>
+      <p>31 días para recordarte todas las razones<br>
+      por las que me encanta compartir tiempo contigo.</p>
+      <div class="counter" id="counter">0 de 31 recuerdos abiertos</div>
+    </header>
+
+    <div id="admin-note" class="admin-note hidden">
+      ✨ Modo secreto activado. Todas las puertas están abiertas. ✨
+    </div>
+
+    <div class="calendar" id="calendar"></div>
+
+    <footer class="footer">
+      Cada día es una excusa para recordarte lo especial que eres.<br>
+      Feliz Navidad, Andrea ❤️
+      <div class="footer-heart" id="footer-heart">♥</div>
+    </footer>
+  </div>
+</section>
+
+<!-- VENTANA DEL RECUERDO -->
+<div id="modal">
+  <div class="modal-card">
+    <button class="modal-close" id="modal-close" aria-label="Cerrar">×</button>
+    <div class="modal-day" id="modal-day"></div>
+    <h2 id="modal-title"></h2>
+    <img id="modal-image" class="modal-image hidden" alt="Recuerdo">
+    <div class="modal-message" id="modal-message"></div>
+    <div class="modal-bottom">❤️</div>
+  </div>
+</div>
+
+<script>
+/* CONTRASEÑAS */
+const ANDREA_PASSWORD = "270826";
+const OWNER_PASSWORD = "230324";
+
+/* CONTENIDO DEL CALENDARIO
+   Las fotos usan los nombres reales de los archivos subidos. */
+const days = [
+{
+ title:"Un comienzo",
+ message:`Andrea, quería que este diciembre fuese diferente y que cada día tuvieses algo que abrir.
+
+No es solamente un calendario. Es una pequeña manera de recordarte lo importante que eres para mí, de guardar recuerdos y de hacerte llegar un poquito de todo lo que siento.
+
+Espero que cada puerta te saque una sonrisa.
+
+Te quiero ❤️`
+},
+{
+ title:"Un recuerdo nuestro",
+ image:"dia-2.jpg.jpeg",
+ message:`Hay recuerdos que, aunque parezcan pequeños, se quedan guardados de una manera enorme.
+
+Me encanta poder mirar una foto nuestra y volver por un momento a ese instante, recordar cómo estábamos y lo bien que me sentía contigo.
+
+Quiero seguir coleccionando momentos así a tu lado.`
+},
+{
+ title:"Tu sonrisa",
+ image:"dia-3.jpg.jpeg",
+ message:`Una de las cosas que más me gusta es verte sonreír.
+
+Me encanta cuando estás feliz, cuando te ríes por cualquier tontería y cuando, sin darte cuenta, haces que un día normal se convierta en uno bonito.
+
+Ojalá nunca te falten motivos para sonreír.`
+},
+{
+ title:"Qué bonito coincidir",
+ image:"dia-4.jpg.jpeg",
+ message:`De todas las personas que podríamos habernos encontrado, qué bonito que nos encontrásemos nosotros.
+
+Me gusta pensar en todas las cosas que todavía no hemos vivido, todos los lugares que nos quedan por conocer y todos los recuerdos que todavía no existen.
+
+Qué suerte poder vivirlos contigo.`
+},
+{
+ title:"Mi lugar favorito",
+ image:"dia-5.jpg.jpeg",
+ message:`No hace falta que hagamos nada extraordinario para que un momento contigo sea especial.
+
+A veces basta con estar juntos, hablar de cualquier cosa, compartir un rato o simplemente disfrutar de tenernos cerca.
+
+Esos momentos también son los que quiero guardar.`
+},
+{
+ title:"Un poquito de felicidad",
+ image:"dia-6.jpg.jpeg",
+ message:`Gracias por todos esos ratitos que me hacen feliz sin que probablemente te des cuenta.
+
+Por tus palabras, tus ocurrencias, tus detalles y por esa manera que tienes de hacer que estar contigo sea algo que disfruto tanto.
+
+Me encanta compartir tiempo contigo.`
+},
+{
+ title:"Nosotros",
+ image:"dia-7.jpg.jpeg",
+ message:`Esta foto es otro pedacito de nosotros.
+
+Me gusta tener recuerdos de lo que vivimos porque algún día podremos mirar atrás y ver todo lo que hemos ido construyendo poquito a poquito.
+
+Y espero que cuando miremos atrás tengamos muchísimas fotos más.`
+},
+{
+ title:"Un deseo",
+ message:`Hoy mi deseo es sencillo: que sigamos cuidando esto tan bonito que tenemos.
+
+Que tengamos paciencia, confianza, cariño, risas y ganas de compartir.
+
+Que incluso en los días normales sepamos valorar que estamos el uno para el otro.`
+},
+{
+ title:"Un día cualquiera",
+ message:`Me gustan los planes contigo, pero también me gustan esos días en los que no tenemos nada especial preparado.
+
+Porque al final lo que hace que un día sea bonito muchas veces no es el plan, sino la persona con la que lo compartes.
+
+Y a mí me gusta compartirlos contigo.`
+},
+{
+ title:"Gracias",
+ message:`Gracias por formar parte de mis días.
+
+Gracias por los momentos bonitos, por las conversaciones, por tus detalles y por todo lo que me haces sentir cuando estamos juntos.
+
+Hay cosas que no siempre sé explicar bien, pero quiero que sepas que valoro mucho tenerte en mi vida.`
+},
+{
+ title:"Un abrazo pendiente",
+ message:`Hoy te guardo un abrazo de esos que duran un poquito más.
+
+De esos que te hacen olvidar todo lo demás por un instante y simplemente te dejan disfrutar de estar cerca.
+
+Espero poder darte muchos de esos. ❤️`
+},
+{
+ title:"Lo que me gusta de ti",
+ message:`Me gusta tu forma de ser, tus pequeñas manías, tus ocurrencias y esas cosas que te hacen ser tú.
+
+No quiero que cambies esas partes que te hacen especial.
+
+Me gusta conocerte cada día un poquito más.`
+},
+{
+ title:"Un plan contigo",
+ message:`No importa demasiado cuál sea el plan.
+
+Puede ser salir, dar una vuelta, ver algo juntos, hablar durante horas o hacer cualquier tontería.
+
+Si es un momento compartido contigo, ya tiene algo que lo hace especial.`
+},
+{
+ title:"Un recuerdo más",
+ message:`Quiero que este calendario esté lleno de recuerdos, pero también que nos recuerde que todavía nos quedan muchísimos por crear.
+
+Tenemos días por delante, planes pendientes, lugares por descubrir y muchas cosas que vivir.
+
+Esto es solamente el principio.`
+},
+{
+ title:"Siempre hay motivos",
+ message:`Incluso los días más normales tienen algo bonito si sabemos encontrarlo.
+
+Hoy quiero recordarte que me gusta tenerte, hablar contigo, saber de tu día y compartir contigo esas pequeñas cosas que parecen insignificantes, pero que para mí cuentan mucho.`
+},
+{
+ title:"Un regalo para ti",
+ image:"regalo-16.jpg.jpg",
+ message:`Hoy toca un pequeño regalo.
+
+Quería que tuvieses algo más que palabras, algo que te recordase a este calendario y a todo el cariño con el que lo he preparado.
+
+Espero que te guste muchísimo. ❤️`
+},
+{
+ title:"Lo que viene",
+ message:`Me hace ilusión pensar en todos los planes que tenemos por delante.
+
+No hace falta saber exactamente cómo será cada día. Me basta con que sigamos teniendo ganas de compartir momentos, cuidarnos y hacer recuerdos bonitos.`
+},
+{
+ title:"Quédate con lo bonito",
+ message:`Quiero que te quedes con los recuerdos bonitos, con las risas, con los abrazos y con todas esas pequeñas cosas que hacen que merezca la pena.
+
+Y cuando tengas un día difícil, recuerda que también hay días bonitos esperando.`
+},
+{
+ title:"Un pensamiento",
+ message:`Hoy simplemente quería decirte que me encanta tenerte en mi vida.
+
+Que me gusta hablar contigo, compartir mis cosas, escuchar las tuyas y sentir que poco a poco vamos creando nuestra propia historia.
+
+Y esa historia me hace ilusión.`
+},
+{
+ title:"Un poquito más",
+ message:`Cada día que pasa descubro algo nuevo que me gusta de compartir tiempo contigo.
+
+Ojalá nunca dejemos de tener esas ganas de vernos, de contarnos cosas y de hacer planes aunque sean sencillos.
+
+Me gusta lo nuestro. ❤️`
+},
+{
+ title:"Mañana será especial",
+ message:`Mañana quiero que abras esta puerta con una sonrisa.
+
+Hoy solo te dejo este pequeño recordatorio: eres una persona muy importante para mí y me alegra muchísimo compartir todo esto contigo.
+
+Gracias por estar aquí.`
+},
+{
+ title:"Seis meses desde aquel encuentro",
+ message:`Andrea,
+
+Hoy quería escribirte algo un poquito más especial. Hace ya seis meses desde que nos conocimos, y me hace ilusión pensar en todo lo que ha pasado desde aquel momento.
+
+Quién nos iba a decir que aquel encuentro acabaría convirtiéndose en tantas conversaciones, tantos recuerdos y en algo tan bonito como lo que tenemos ahora.
+
+Me encanta recordar cómo empezó todo y pensar en lo que hemos vivido desde entonces. Gracias por cada rato, cada risa, cada conversación y cada momento que me has regalado.
+
+Ojalá dentro de mucho tiempo podamos mirar atrás, recordar estos primeros meses y sonreír pensando en todo lo que nos quedaba por vivir.
+
+Me alegra haberte conocido. ❤️`
+},
+{
+ title:"El día que empezamos a hablar",
+ message:`Hoy toca recordar el día en el que empezamos a hablar.
+
+A veces las cosas más importantes empiezan de una forma muy sencilla, sin que sepamos todo lo que pueden llegar a significar.
+
+Y qué bonito que una conversación terminase siendo parte de nuestra historia.
+
+Me alegro muchísimo de que aquel día empezásemos a hablar. Si pudiera volver a ese momento, volvería a hacerlo. ❤️`
+},
+{
+ title:"24 de julio",
+ message:`Hoy quería recordarte aquel 24 de julio.
+
+Me hace ilusión recordar que te acompañé al gimnasio aquel día, porque hasta los momentos que parecen más cotidianos terminan convirtiéndose en recuerdos que me gusta guardar.
+
+Y hoy, además, quiero desearte una Navidad preciosa. Que tengas días llenos de ilusión, tranquilidad, cariño y muchas sonrisas.
+
+Ojalá pueda compartir contigo muchos momentos más, de los grandes y de los pequeños.
+
+Feliz Navidad, Andrea. ❤️`
+},
+{
+ title:"Un mensaje pequeñito",
+ message:`No necesitas hacer nada especial para ser importante para mí.
+
+Me gusta compartir mis días contigo, y eso ya es uno de mis regalos favoritos.
+
+Te quiero mucho. ❤️`
+},
+{
+ title:"Una foto, mil recuerdos",
+ message:`Hay fotos que guardan mucho más de lo que se ve.
+
+Guardan cómo nos sentíamos, lo que estábamos viviendo y todas esas pequeñas cosas que quizá ese día ni siquiera pensamos que recordaríamos.
+
+Me gusta tener recuerdos contigo.
+
+Quiero que tengamos muchos más. ❤️`
+},
+{
+ title:"Cuatro meses ❤️",
+ image:"regalo-27.jpg.png",
+ message:`Andrea, hoy cumplimos cuatro meses, y quería aprovechar este día para recordarte lo feliz que me hace estar contigo.
+
+Me encanta pasar tiempo a tu lado, hacer planes, hablar contigo, reírnos, compartir días normales y también esos momentos que se quedan guardados para siempre.
+
+Gracias por estos cuatro meses, por tu cariño, por tus detalles y por todas las cosas bonitas que hemos vivido.
+
+Me hace mucha ilusión seguir compartiendo tiempo contigo y que nos queden tantas cosas por vivir.
+
+Te quiero muchísimo y me encanta estar contigo. Feliz 4 meses. ❤️`
+},
+{
+ title:"Nuestro primer beso",
+ image:"primer-beso.jpg.jpeg",
+ message:`Hoy toca uno de esos recuerdos que siempre quiero guardar: nuestro primer beso.
+
+Hay momentos que se quedan grabados de una manera especial, y este es uno de ellos para mí.
+
+Me gusta recordar que fue contigo, recordar aquel momento y saber que forma parte de nuestra historia.
+
+Y si este fue el primero, ojalá nos queden muchísimos más recuerdos así. ❤️`
+},
+{
+ title:"Un detallito",
+ image:"regalo-29.jpg.jpeg",
+ message:`Hoy tienes otro pequeño regalo.
+
+No quería dejar pasar este día sin prepararte algo, porque me hace ilusión que este calendario tenga sorpresas y detalles que puedas guardar.
+
+Espero que cada regalo te recuerde lo mucho que disfruto compartiendo cosas contigo.
+
+Te quiero. ❤️`
+},
+{
+ title:"Nuestra historia",
+ message:`Hoy quiero que te acuerdes de todos los momentos que hemos compartido hasta ahora.
+
+De las salidas, las conversaciones, las tonterías, las risas y de esos ratitos en los que simplemente estamos juntos.
+
+Me encanta tener recuerdos nuestros y pensar que todavía nos quedan muchísimos por hacer.
+
+Gracias por formar parte de ellos. ❤️`
+},
+{
+ title:"El último día",
+ message:`Andrea,
+
+Llegamos al último día de este calendario, pero no al último de nuestros recuerdos.
+
+He preparado estas 31 puertas pensando en ti, en nosotros, en lo que hemos vivido y en todo lo que me hace ilusión compartir contigo.
+
+Quería regalarte algo que no fuese solamente un objeto, sino también un montón de pequeños momentos, palabras y recuerdos.
+
+Gracias por estos meses, por tu tiempo, por tu cariño, por las risas y por hacer que tantas cosas sean especiales.
+
+Me alegra muchísimo haberte conocido y poder compartir esta historia contigo.
+
+Ojalá tengamos muchísimos días más, muchísimos planes, muchísimas fotos y muchísimas razones para sonreír juntos.
+
+Feliz Navidad, Andrea.
+
+Te quiero muchísimo. ❤️`
+}
+];
+
+/* ELEMENTOS DE LA WEB */
+const loginScreen=document.getElementById("login-screen");
+const calendarScreen=document.getElementById("calendar-screen");
+const loginPassword=document.getElementById("login-password");
+const loginError=document.getElementById("login-error");
+const calendar=document.getElementById("calendar");
+const counter=document.getElementById("counter");
+const adminNote=document.getElementById("admin-note");
+const modal=document.getElementById("modal");
+const modalDay=document.getElementById("modal-day");
+const modalTitle=document.getElementById("modal-title");
+const modalMessage=document.getElementById("modal-message");
+const modalImage=document.getElementById("modal-image");
+
+let adminUnlocked=false;
+let openedDays=new Set();
+let secretHeartClicks=0;
+
+/* ENTRAR CON CONTRASEÑA DE ANDREA */
+document.getElementById("login-button").addEventListener("click",login);
+loginPassword.addEventListener("keydown",e=>{
+  if(e.key==="Enter") login();
+});
+
+function login(){
+  if(loginPassword.value.trim()===ANDREA_PASSWORD){
+    loginError.textContent="";
+    showCalendar();
+  }else{
+    loginError.textContent="Contraseña incorrecta. Inténtalo otra vez ❤️";
+    loginPassword.value="";
+    loginPassword.focus();
+  }
+}
+
+function showCalendar(){
+  loginScreen.classList.add("hidden");
+  calendarScreen.classList.remove("hidden");
+  if(adminUnlocked) adminNote.classList.remove("hidden");
+  createCalendar();
+  updateCounter();
+}
+
+/* MODO PROPIETARIO: 5 PULSACIONES AL CORAZÓN */
+function secretClick(){
+  secretHeartClicks++;
+  if(secretHeartClicks>=5){
+    secretHeartClicks=0;
+    const entered=prompt("Acceso de propietario. Introduce tu contraseña:");
+    if(entered===OWNER_PASSWORD){
+      adminUnlocked=true;
+      openedDays.clear();
+      alert("Modo propietario activado ❤️ Todas las puertas están desbloqueadas.");
+      showCalendar();
+    }else if(entered!==null){
+      alert("Contraseña incorrecta.");
+    }
+  }
+}
+document.getElementById("secret-heart").addEventListener("click",secretClick);
+document.getElementById("footer-heart").addEventListener("click",secretClick);
+
+/* QUÉ DÍA ESTÁ DISPONIBLE */
+function unlockedDay(){
+  if(adminUnlocked) return 31;
+  const now=new Date();
+  if(now.getMonth()===11) return now.getDate();
+  return 0;
+}
+
+/* DIBUJAR PUERTAS */
+function createCalendar(){
+  calendar.innerHTML="";
+  const limit=unlockedDay();
+
+  days.forEach((day,index)=>{
+    const number=index+1;
+    const unlocked=number<=limit;
+    const opened=openedDays.has(number);
+    const button=document.createElement("button");
+    button.className="door"+(opened?" opened":"");
+    button.disabled=!unlocked;
+    button.innerHTML=`
+      <span class="number">${String(number).padStart(2,"0")}</span>
+      <span class="door-title">${day.title}</span>
+      <span class="door-icon">${opened?"❤️":unlocked?"🎁":"🔒"}</span>
+    `;
+    if(unlocked) button.addEventListener("click",()=>openGift(number));
+    calendar.appendChild(button);
+  });
+}
+
+/* ABRIR REGALO */
+function openGift(number){
+  if(number>unlockedDay()) return;
+  const day=days[number-1];
+  openedDays.add(number);
+
+  modalDay.textContent="DÍA "+String(number).padStart(2,"0")+" · DICIEMBRE";
+  modalTitle.textContent=day.title;
+  modalMessage.textContent=day.message;
+
+  if(day.image){
+    modalImage.src=day.image;
+    modalImage.alt=day.title;
+    modalImage.classList.remove("hidden");
+    modalImage.onerror=()=>modalImage.classList.add("hidden");
+  }else{
+    modalImage.removeAttribute("src");
+    modalImage.classList.add("hidden");
+  }
+
+  modal.classList.add("visible");
+  updateCounter();
+  createCalendar();
+}
+
+/* CERRAR */
+function closeGift(){modal.classList.remove("visible")}
+document.getElementById("modal-close").addEventListener("click",closeGift);
+modal.addEventListener("click",e=>{if(e.target===modal) closeGift()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape") closeGift()});
+
+/* CONTADOR */
+function updateCounter(){
+  counter.textContent=openedDays.size+" de 31 recuerdos abiertos";
+}
+</script>
+</body>
+</html>
